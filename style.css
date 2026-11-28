@@ -3235,18 +3235,6 @@ svg {
   max-width: 64ch;
 }
 
-.brochures-hero__welcome {
-  margin-top: 16px;
-  display: inline-block;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background-color: rgba(155, 214, 9, 0.16);
-  border: 1px solid rgba(155, 214, 9, 0.45);
-  color: #d9f99d;
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
 .brochures-section {
   background-color: #f9fafb;
   padding: 48px 0 84px;
@@ -3411,6 +3399,7 @@ svg {
 }
 
 @media (min-width: 1025px) and (max-width: 1760px) {
+
   .container,
   .site-footer__inner {
     padding-right: max(var(--container-gutter), 56px);

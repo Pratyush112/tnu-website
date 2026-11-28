@@ -1448,24 +1448,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             lastBrochureSubmitAt = now;
-            try {
-                sessionStorage.setItem(
-                    "tnu_brochure_lead",
-                    JSON.stringify({
-                        name: brochureName.value.trim()
-                    })
-                );
-            } catch (_) {
-                // Ignore storage quota / privacy mode issues
-            }
-
             brochureForm.reset();
             closeBrochureModal();
-
-            const openedWin = window.open("brochures.html", "_blank", "noopener,noreferrer");
-            if (!openedWin) {
-                window.location.href = "brochures.html";
-            }
+            window.location.href = "brochures.html";
         });
     }
 
@@ -1473,22 +1458,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const brochuresGrid = document.getElementById("brochuresGrid");
     const brochureFilters = document.getElementById("brochureFilters");
     const brochureSearchInput = document.getElementById("brochureSearchInput");
-    const brochureWelcome = document.getElementById("brochureWelcome");
 
     if (brochuresGrid && brochureFilters) {
-        try {
-            const leadRaw = sessionStorage.getItem("tnu_brochure_lead");
-            if (leadRaw && brochureWelcome) {
-                const lead = JSON.parse(leadRaw);
-                if (lead && lead.name) {
-                    brochureWelcome.textContent = `Thank you, ${lead.name}! Select and download any course brochure below.`;
-                    brochureWelcome.hidden = false;
-                }
-            }
-        } catch (_) {
-            // Ignore storage access errors
-        }
-
         const categories = ["All", ...new Set(BROCHURES_DATA.map((b) => b.category))];
         let activeCategory = "All";
 
