@@ -247,7 +247,7 @@ const RESEARCH_LABS_DATA = [
         title: "Computer Science & Engineering",
         image: "assets/Practical learning and Research Facilities/Computer_lab.jpg",
         alt: "Computer Science and Engineering Lab at The Neotia University",
-        description: "Features 8 computer labs with over 300 configured systems, LAN connectivity, online UPS backup, and a 100 Mbps leased line, covering areas such as Data Analytics, Computer Architecture, Computer Graphics, and Cryptography."
+        description: "Features 8 computer labs with over 300+ configured systems, LAN connectivity, online UPS backup, and a 100 Mbps leased line, covering areas such as Data Analytics, Computer Architecture, Computer Graphics, and Cryptography."
     },
     {
         id: "marine-engineering-lab",
@@ -279,7 +279,7 @@ const RESEARCH_LABS_DATA = [
     },
     {
         id: "chemistry-lab",
-        title: "Chemistry",
+        title: "Chemistry Lab",
         image: "assets/Practical learning and Research Facilities/Chenmistry_lab.JPG.jpeg",
         alt: "Chemistry Lab at The Neotia University",
         description: "We support coursework and research under the Department of Basic Sciences within the School of Integrated Sciences. The university also features specialized facilities such as the Biochemistry Lab (equipped with tools like a microplate reader) and offers testing, analysis, and lab/field research opportunities through its Tests and Services initiatives."
