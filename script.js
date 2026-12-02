@@ -669,8 +669,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 (name === "program" && hasProg && idx < activeIdx) ||
                 (name === "stream" && hasStream);
 
+            const wasCompleted = btn.classList.contains("is-completed");
             btn.classList.toggle("is-active", isCurrent);
             btn.classList.toggle("is-completed", isCompleted);
+            if (isCompleted && !wasCompleted) {
+                // Restart the celebration animation on every fresh completion
+                btn.classList.remove("finder-step--celebrate");
+                void btn.offsetWidth;
+                btn.classList.add("finder-step--celebrate");
+            } else if (!isCompleted) {
+                btn.classList.remove("finder-step--celebrate");
+            }
             if (isCurrent) {
                 btn.setAttribute("aria-current", "step");
             } else {
