@@ -520,35 +520,243 @@ svg {
    Section 2: Hero Banner & Admissions Lead Form
    ========================================================================== */
 .hero-section {
+  /* 1px at the 1920px reference width, scaling down proportionally */
+  --hu: min(0.0520833vw, 1px);
   position: relative;
   width: 100%;
-  background-color: #f6f1ec;
+  background-color: #f8f8f7;
   overflow: hidden;
 }
 
-.hero-bg {
+/* Design stage: a 1920x676 canvas that scales with the viewport */
+.hero-stage {
   position: absolute;
   inset: 0;
-  z-index: 0;
 }
 
-.hero-bg__picture {
+/* Background visual: two students + campus, fading to white on the right */
+.hero-visual {
+  position: absolute;
+  left: calc(var(--hu) * 362);
+  top: 0;
+  width: calc(var(--hu) * 1476);
+  z-index: 1;
+}
+
+.hero-visual__img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1476 / 470;
 }
 
-.hero-bg__img {
+/* Live-text copy block */
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  color: #000000;
+}
+
+.hero-copy__headline {
+  position: absolute;
+  left: calc(var(--hu) * 86);
+  top: calc(var(--hu) * 78);
+  font-family: var(--font-heading);
+  font-size: calc(var(--hu) * 40);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.hero-copy__figure {
+  position: absolute;
+  left: calc(var(--hu) * 83);
+  top: calc(var(--hu) * 183);
+  font-family: var(--font-heading);
+  font-size: calc(var(--hu) * 117);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  color: #ce0b09;
+  white-space: nowrap;
+}
+
+.hero-copy__rupee {
+  font-size: 0.78em;
+}
+
+.hero-copy__lpa {
+  font-size: 0.67em;
+}
+
+.hero-copy__package {
+  position: absolute;
+  left: calc(var(--hu) * 88);
+  top: calc(var(--hu) * 291);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--hu) * 11);
+  font-family: var(--font-heading);
+}
+
+/* Slanted highlight pills (yellow + grey) */
+.hero-pill {
+  display: inline-block;
+  border-radius: calc(var(--hu) * 6);
+  transform: skewX(-10deg);
+}
+
+.hero-pill--yellow {
+  background-color: #faca05;
+  padding: calc(var(--hu) * 2) calc(var(--hu) * 9);
+}
+
+.hero-pill--grey {
+  background-color: #d9d9d9;
+  border-radius: calc(var(--hu) * 8);
+  padding: calc(var(--hu) * 4) calc(var(--hu) * 20);
+}
+
+.hero-pill__text {
+  display: inline-block;
+  transform: skewX(10deg);
+  white-space: nowrap;
+}
+
+.hero-pill--yellow .hero-pill__text {
+  font-family: var(--font-heading);
+  font-size: calc(var(--hu) * 25);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: #000000;
+}
+
+.hero-copy__package-word {
+  font-size: calc(var(--hu) * 27);
+  font-style: italic;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Stats row: icon + number + label, separated by red dividers */
+.hero-stats {
+  position: absolute;
+  left: calc(var(--hu) * 81);
+  top: calc(var(--hu) * 349);
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-stats__item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--hu) * 13);
+}
+
+.hero-stats__item + .hero-stats__item {
+  margin-left: calc(var(--hu) * 19);
+  padding-left: calc(var(--hu) * 21);
+  border-left: 2px solid #c30206;
+}
+
+.hero-stats__icon {
+  width: calc(var(--hu) * 64);
+  height: calc(var(--hu) * 54);
+  flex-shrink: 0;
+  color: #c30206;
+}
+
+.hero-stats__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats__number {
+  font-family: var(--font-heading);
+  font-size: max(calc(var(--hu) * 34), 19px);
+  font-weight: 800;
+  line-height: 1;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.hero-stats__label {
+  margin-top: calc(var(--hu) * 8);
+  font-family: var(--font-heading);
+  font-size: max(calc(var(--hu) * 15), 11px);
+  font-weight: 500;
+  line-height: 1;
+  color: #000000;
+  white-space: nowrap;
+}
+
+/* Package range line */
+.hero-range {
+  position: absolute;
+  left: calc(var(--hu) * 120);
+  top: calc(var(--hu) * 427);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--hu) * 7);
+  font-family: var(--font-heading);
+}
+
+.hero-range__text {
+  font-size: max(calc(var(--hu) * 21), 12px);
+  font-weight: 700;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.hero-pill--grey .hero-pill__text {
+  font-family: var(--font-heading);
+  font-size: max(calc(var(--hu) * 26), 14px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #000000;
+}
+
+/* Alumni strip along the hero bottom */
+.hero-students {
+  position: absolute;
+  left: calc(var(--hu) * 52);
+  top: calc(var(--hu) * 482);
+  width: calc(var(--hu) * 1466);
+  z-index: 2;
+}
+
+.hero-students__crop {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left center;
+}
+
+.hero-students__picture {
+  display: block;
+}
+
+.hero-students__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1466 / 180;
+}
+
+/* Mobile/tablet-only hero elements: hidden on desktop (> 1024px) */
+.hero-visual-m,
+.hero-cards {
+  display: none;
 }
 
 .hero-section__inner {
   position: relative;
   z-index: 1;
-  min-height: clamp(560px, 32.7vw, 628px);
+  min-height: clamp(560px, 35.2083vw, 676px);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -812,24 +1020,171 @@ svg {
 }
 
 @media (max-width: 1024px) {
+  /* Mobile/tablet hero = the desktop composition scaled down, exactly as in
+     MobileHeroReference.svg: 1920 design px map to ~678px at a 390px viewport
+     (--hu = 100vw / 1105), with the whole text block shifted ~41.6 design units
+     left. Tablet caps the composition at a 640px-wide hero, centred. */
   .hero-section {
-    background-color: var(--color-white);
+    --hu: min(calc(100vw / 1105), 0.5793px);
+    -webkit-text-size-adjust: 100%;
   }
 
-  .hero-bg {
+  .hero-stage {
     position: relative;
     inset: auto;
+    height: calc(var(--hu) * 712);
+    max-width: 640px;
+    margin-inline: auto;
   }
 
-  .hero-bg__picture {
-    height: auto;
+  /* The reference draws the scaled composition shifted left */
+  .hero-copy {
+    left: calc(var(--hu) * -41.6);
+    right: 0;
   }
 
-  .hero-bg__img {
+  /* Mobile background: HeroBg (275x157 at 390px = 779 design units wide) */
+  .hero-visual-m {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--hu) * 779);
+    z-index: 1;
+  }
+
+  .hero-visual-m__img {
+    display: block;
     width: 100%;
     height: auto;
-    object-fit: contain;
+    aspect-ratio: 275 / 157;
+  }
+
+  /* Desktop-only hero media are replaced by HeroBg + the card strip below 1025px */
+  .hero-visual,
+  .hero-students {
+    display: none;
+  }
+
+  /* The pills must size from their scaled text, not the page's fixed 16px-based
+     line-height strut, which would not shrink with --hu */
+  .hero-pill {
+    font-size: calc(var(--hu) * 25);
+    line-height: 1;
+  }
+
+  .hero-copy__package {
+    left: calc(var(--hu) * 85);
+    gap: calc(var(--hu) * 16);
+  }
+
+  .hero-copy__package-word {
+    letter-spacing: -0.025em;
+  }
+
+  .hero-pill--grey {
+    padding: calc(var(--hu) * 4) calc(var(--hu) * 24);
+  }
+
+  /* Live text at these tiny sizes tracks wider than the reference bitmap;
+     tighten slightly so right edges land on the reference */
+  .hero-range__text {
+    letter-spacing: -0.045em;
+  }
+
+  /* Drop the desktop small-text px floors: mobile matches the reference exactly */
+  .hero-stats__number {
+    font-size: calc(var(--hu) * 34);
+    letter-spacing: -0.04em;
+  }
+
+  .hero-stats__label {
+    font-size: calc(var(--hu) * 15);
+    letter-spacing: -0.05em;
+  }
+
+  .hero-stats__item + .hero-stats__item {
+    border-left-width: calc(var(--hu) * 2);
+  }
+
+  .hero-range__text {
+    font-size: calc(var(--hu) * 21);
+  }
+
+  .hero-pill--grey .hero-pill__text {
+    font-size: calc(var(--hu) * 26);
+  }
+
+  /* Alumni card strip (Figma): 70x75 native cards at 390px = 198.3 design units,
+     pitch ~223.8, first card at ~14px; fifth card is cut by the right edge */
+  .hero-cards {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--hu) * 462);
+    z-index: 2;
+    gap: calc(var(--hu) * 25.5);
+    list-style: none;
+    margin: 0;
+    padding: 0 0 4px calc(var(--hu) * 39.7);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .hero-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-card {
+    flex: 0 0 auto;
+    width: calc(var(--hu) * 198.3);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-card__photo {
+    position: relative;
+    width: 100%;
+  }
+
+  .hero-card__photo img {
     display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 70 / 60;
+  }
+
+  .hero-card__badge {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--hu) * -3);
+    transform: translateX(-50%);
+    background-color: #f40417;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: calc(var(--hu) * 21);
+    font-weight: 700;
+    line-height: 1;
+    padding: calc(var(--hu) * 5) calc(var(--hu) * 11);
+    letter-spacing: -0.02em;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .hero-card__name {
+    margin-top: calc(var(--hu) * 15);
+    font-family: var(--font-heading);
+    font-size: calc(var(--hu) * 21);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111111;
+    text-align: center;
+    white-space: nowrap;
   }
 
   .hero-section__inner {
@@ -856,8 +1211,14 @@ svg {
 }
 
 @media (max-width: 640px) {
+  /* Phones: same scaled composition; above 430px wide it is capped at a
+     480px-wide hero and centred so it doesn't balloon on large phones */
   .hero-section {
-    background-color: var(--color-white);
+    --hu: min(calc(100vw / 1105), 0.4344px);
+  }
+
+  .hero-stage {
+    max-width: 480px;
   }
 
   .hero-section__inner {
